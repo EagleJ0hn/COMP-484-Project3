@@ -195,3 +195,12 @@ body {
 #origin-text span.correct {
     color: green;
 }
+
+#countdown {
+    font-size: 36px;
+    font-weight: bold;
+    text-align: center;
+    color: #2c3e50;
+    margin: 15px 0;
+    transition: transform 0.3s ease;
+}
