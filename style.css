@@ -186,3 +186,12 @@ body {
     color: white;
     background-color: #E95D0F;
 }
+
+/* Changes the paragraph colors to green when typing */
+#origin-text span {
+    transition: color 0.3s ease;
+}
+
+#origin-text span.correct {
+    color: green;
+}
