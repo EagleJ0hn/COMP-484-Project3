@@ -26,6 +26,8 @@ let startTime;
 let elapsedTime = 0;
 let testStarted = false;
 let countdownTimeout;
+let totalErrors = 0;
+let previousLength = 0;
 
 
 // Add leading zero to numbers 9 or below (purely for aesthetics):
@@ -86,14 +88,16 @@ function checkText(){
 // Counts the number of errors the user has
 function updateErrorCount(){
     const typedText = testArea.value;
-    let errors = 0;
 
-    for(let i = 0; i < typedText.length; i++){
-        if(typedText[i] !== currentOriginText[i]){
-            errors++;
+    if(typedText.length > previousLength){
+        const lastCharacter = typedText.length - 1;
+
+        if(typedText[lastCharacter] !== currentOriginText[lastCharacter]){
+            totalErrors++;
         }
     }
-    errorCount.innerHTML = "Errors: " + errors;
+    previousLength = typedText.length;
+    errorCount.innerHTML = "Errors: " + totalErrors;
 }
 
 
@@ -221,6 +225,8 @@ function resetTest(){
     theTimer.innerHTML = "00:00:00";
     testWrapper.style.borderColor = "grey";
 
+    totalErrors = 0;
+    previousLength = 0;
     errorCount.innerHTML = "Errors: 0";
     wpmDisplay.innerHTML = "WPM: 0";
 

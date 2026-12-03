@@ -197,10 +197,9 @@ body {
 }
 
 #countdown {
-    font-size: 36px;
+    font-size: 42px;
     font-weight: bold;
     text-align: center;
-    color: #2c3e50;
+    color: #429890;
     margin: 15px 0;
-    transition: transform 0.3s ease;
 }
